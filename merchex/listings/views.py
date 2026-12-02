@@ -7,6 +7,7 @@ from django.contrib import messages
 
 from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404, render
+from django.conf import settings
 
 def home(request):
     return render(request,'navigation/home.html')
@@ -174,3 +175,13 @@ def contact(request):
 
 def email_sent(request):
     return render(request,'listings/email_sent.html')
+
+def send_mail_page(request):
+    context = {}
+    address = request.POST.get('address')
+    subject = request.POST.get('subject')
+    message = request.POST.get('message')
+    
+    if address and subject and message:
+        try:
+            send_mail(subject,message,settings.EMAIL_HOST_USER)
