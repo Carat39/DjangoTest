@@ -38,7 +38,8 @@ urlpatterns = [
     path('listings/<int:listing_id>/delete',views.listing_delete, name='listing-delete'),
 
     path('contact-us/', views.contact, name='contact-us'),
-    path('email-sent', views.email_sent, name='email-sent')
+    path('email-sent', views.email_sent, name='email-sent'),
+    path('mail',views.send_mail_page,name='send-mail-page')
     #path('profil/',views.mon_profil)
     #path('profil/<str:username>/', views.voir_profil_utilisateur, name='voir_profil_utilisateur')
 ]

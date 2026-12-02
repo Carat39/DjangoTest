@@ -182,6 +182,13 @@ def send_mail_page(request):
     subject = request.POST.get('subject')
     message = request.POST.get('message')
     
-    """if address and subject and message:
+    if address and subject and message:
         try:
-            send_mail(subject,message,settings.EMAIL_HOST_USER)"""
+            send_mail(subject, message, settings.EMAIL_HOST_USER, [address])
+            context['result'] = 'Email envoyé'
+        except Exception as e:
+            context['result'] = f'Erreur envoie: {e}'
+        else:
+            context['result'] = 'Tous les champs sont requis'
+    
+    return render(request, "mailpage.html", context)
